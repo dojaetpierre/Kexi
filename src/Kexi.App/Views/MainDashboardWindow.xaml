@@ -1,0 +1,193 @@
+<Window x:Class="Kexi.App.Views.MainDashboardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kexi — Adaptive Keyboard &amp; Taskbar Dashboard"
+        Width="860" Height="600"
+        MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgDeep}"
+        Foreground="{StaticResource TextPrimary}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel>
+                <TextBlock Text="Kexi Adaptive Keyboard &amp; Taskbar"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextPrimary}" />
+                <TextBlock Text="Closing this dashboard keeps Adaptive Mode, Mini Toggle, System Tray, and Taskbar HUD running."
+                           FontSize="12"
+                           Foreground="{StaticResource TextSecondary}"
+                           Margin="0,3,0,0" />
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox x:Name="AdaptiveSwitch"
+                          Style="{StaticResource SwitchToggle}"
+                          Content="Adaptive Mode"
+                          FontWeight="SemiBold"
+                          Margin="0,0,12,0"
+                          Click="OnAdaptiveSwitchClicked" />
+                <Button x:Name="BypassButton"
+                        Style="{StaticResource HudButton}"
+                        Content="Emergency Bypass"
+                        Click="OnBypassClicked" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Status Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Active Context Card -->
+            <Border Grid.Column="0" Style="{StaticResource SurfaceCard}">
+                <StackPanel>
+                    <TextBlock Text="ACTIVE CONTEXT &amp; INTELLIGENCE"
+                               FontSize="10.5"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,8" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Ellipse x:Name="ModeDot" Width="12" Height="12" Fill="#4F8CFF" Margin="0,0,8,0" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ActiveProfileText" Text="Default" FontSize="20" FontWeight="Bold" />
+                        <TextBlock x:Name="DensityBadge"
+                                   Text="Compact"
+                                   FontSize="11"
+                                   Foreground="{StaticResource TextSecondary}"
+                                   VerticalAlignment="Center"
+                                   Margin="10,2,0,0" />
+                    </StackPanel>
+
+                    <TextBlock x:Name="ForegroundProcessText"
+                               Text="Process: (waiting for foreground window)"
+                               FontSize="12.5"
+                               Foreground="{StaticResource TextPrimary}" />
+                    <TextBlock x:Name="WindowTitleText"
+                               Text="Title: —"
+                               FontSize="12"
+                               Foreground="{StaticResource TextSecondary}"
+                               TextTrimming="CharacterEllipsis"
+                               Margin="0,2,0,6" />
+                    <TextBlock x:Name="RuleReasonText"
+                               Text="Rule: Initializing..."
+                               FontSize="11.5"
+                               Foreground="#93C5FD"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- Mode Override & Controls Card -->
+            <Border Grid.Column="2" Style="{StaticResource SurfaceCard}">
+                <StackPanel>
+                    <TextBlock Text="MANUAL OVERRIDE &amp; SURFACES"
+                               FontSize="10.5"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextSecondary}"
+                               Margin="0,0,0,10" />
+
+                    <WrapPanel Margin="0,0,0,12">
+                        <Button Style="{StaticResource HudButton}" Content="Auto" Margin="0,0,6,6" Click="OnOverrideAuto" />
+                        <Button Style="{StaticResource HudButton}" Content="Gaming" Margin="0,0,6,6" Click="OnOverrideGaming" />
+                        <Button Style="{StaticResource HudButton}" Content="Music" Margin="0,0,6,6" Click="OnOverrideMusic" />
+                        <Button Style="{StaticResource HudButton}" Content="Coding" Margin="0,0,6,6" Click="OnOverrideCoding" />
+                        <Button Style="{StaticResource HudButton}" Content="Movie" Margin="0,0,6,6" Click="OnOverrideMovie" />
+                        <Button Style="{StaticResource HudButton}" Content="Default" Margin="0,0,6,6" Click="OnOverrideDefault" />
+                    </WrapPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="MiniToggleBtn"
+                                Style="{StaticResource HudButton}"
+                                Content="Toggle Mini Pill"
+                                Margin="0,0,8,0"
+                                Click="OnToggleMiniClicked" />
+                        <Button x:Name="HudToggleBtn"
+                                Style="{StaticResource HudButton}"
+                                Content="Toggle Taskbar HUD"
+                                Click="OnToggleHudClicked" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Active Profile Key Mappings -->
+        <Border Grid.Row="2" Style="{StaticResource SurfaceCard}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                           Text="ACTIVE KEY MAPPINGS"
+                           FontSize="10.5"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextSecondary}"
+                           Margin="0,0,0,8" />
+
+                <DataGrid x:Name="MappingsGrid"
+                          Grid.Row="1"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          CanUserAddRows="False"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          Background="#141822"
+                          Foreground="{StaticResource TextPrimary}"
+                          BorderBrush="{StaticResource BorderSubtle}"
+                          BorderThickness="1"
+                          RowBackground="#181D29"
+                          AlternatingRowBackground="#1E2433"
+                          HorizontalGridLinesBrush="#2A3244">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Trigger" Binding="{Binding Trigger}" Width="140" />
+                        <DataGridTextColumn Header="Action" Binding="{Binding Action}" Width="140" />
+                        <DataGridTextColumn Header="Value" Binding="{Binding Value}" Width="140" />
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock x:Name="FooterStatusText"
+                       Text="Hook: —  |  Config: profiles.json"
+                       FontSize="11.5"
+                       Foreground="{StaticResource TextSecondary}"
+                       VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis" />
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Style="{StaticResource HudButton}"
+                        Content="Open Config File"
+                        Margin="0,0,8,0"
+                        Click="OnOpenConfigClicked" />
+                <Button Style="{StaticResource AccentButton}"
+                        Content="Hot Reload Config"
+                        Click="OnReloadConfigClicked" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,90 @@
+<Window x:Class="Kexi.App.Views.TaskbarHudWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kexi Taskbar HUD"
+        SizeToContent="WidthAndHeight"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        ResizeMode="NoResize"
+        MouseLeftButtonDown="OnDragWindow">
+    <Border x:Name="HudShell"
+            Background="#EB121620"
+            BorderBrush="#33405A"
+            BorderThickness="1"
+            CornerRadius="14"
+            Padding="12,7">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.45" BlurRadius="16" ShadowDepth="2" />
+        </Border.Effect>
+
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <!-- Active Mode Badge -->
+            <Border x:Name="ModeBadge"
+                    Background="#243046"
+                    CornerRadius="9"
+                    Padding="9,4"
+                    Margin="0,0,10,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="BadgeDot" Width="8" Height="8" Fill="#4F8CFF" Margin="0,0,6,0" />
+                    <TextBlock x:Name="BadgeText"
+                               Text="Default"
+                               Foreground="{StaticResource TextPrimary}"
+                               FontSize="12"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+            </Border>
+
+            <!-- Playback Controls -->
+            <StackPanel x:Name="PlaybackPanel" Orientation="Horizontal" Margin="0,0,10,0">
+                <Button Style="{StaticResource IconPillButton}" Content="⏮" ToolTip="Previous Track" Click="OnPrevClick" Margin="0,0,3,0" />
+                <Button Style="{StaticResource IconPillButton}" Content="⏯" ToolTip="Play / Pause" Click="OnPlayPauseClick" Margin="0,0,3,0" />
+                <Button Style="{StaticResource IconPillButton}" Content="⏭" ToolTip="Next Track" Click="OnNextClick" />
+            </StackPanel>
+
+            <!-- Volume Controls -->
+            <StackPanel x:Name="VolumePanel" Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Center">
+                <Button Style="{StaticResource IconPillButton}" Content="🔉" ToolTip="Volume Down" Click="OnVolDownClick" Margin="0,0,3,0" />
+                <TextBlock x:Name="VolumeLabel"
+                           Text="50%"
+                           Foreground="{StaticResource TextPrimary}"
+                           FontSize="11.5"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center"
+                           MinWidth="34"
+                           TextAlignment="Center" />
+                <Button Style="{StaticResource IconPillButton}" Content="🔊" ToolTip="Volume Up" Click="OnVolUpClick" Margin="3,0,3,0" />
+                <Button x:Name="MuteButton" Style="{StaticResource IconPillButton}" Content="🔇" ToolTip="Mute / Unmute" Click="OnMuteClick" />
+            </StackPanel>
+
+            <!-- Brightness Controls (shown primarily in Movie/Media mode or when enabled by profile) -->
+            <StackPanel x:Name="BrightnessPanel" Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Center">
+                <Button Style="{StaticResource IconPillButton}" Content="🔅" ToolTip="Brightness Down" Click="OnBrightDownClick" Margin="0,0,3,0" />
+                <TextBlock x:Name="BrightnessLabel"
+                           Text="80%"
+                           Foreground="{StaticResource TextSecondary}"
+                           FontSize="11.5"
+                           VerticalAlignment="Center"
+                           MinWidth="34"
+                           TextAlignment="Center" />
+                <Button Style="{StaticResource IconPillButton}" Content="🔆" ToolTip="Brightness Up" Click="OnBrightUpClick" Margin="3,0,0,0" />
+            </StackPanel>
+
+            <!-- Contextual Profile Actions (hidden in Minimal/Movie density unless configured) -->
+            <StackPanel x:Name="ActionsPanel" Orientation="Horizontal" VerticalAlignment="Center" />
+
+            <!-- Live Action Feedback Toast -->
+            <TextBlock x:Name="FeedbackText"
+                       Foreground="{StaticResource TextSecondary}"
+                       FontSize="11"
+                       VerticalAlignment="Center"
+                       Margin="10,0,2,0"
+                       Visibility="Collapsed"
+                       MaxWidth="180"
+                       TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+    </Border>
+</Window>

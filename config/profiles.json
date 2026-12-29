@@ -1,0 +1,385 @@
+{
+  "schemaVersion": "1.0",
+  "settings": {
+    "pollIntervalMs": 350,
+    "debounceMs": 600,
+    "adaptiveEnabledOnStart": true,
+    "showMiniToggleOnStart": true,
+    "showTaskbarHudWhenAdaptive": true,
+    "openDashboardOnStart": false,
+    "emergencyBypassHotkey": "Ctrl+Alt+Shift+B",
+    "volumeStep": 5,
+    "brightnessStep": 10
+  },
+  "rules": [
+    {
+      "id": "gaming-known-titles",
+      "priority": 300,
+      "enabled": true,
+      "targetProfile": "gaming",
+      "activity": "Gaming",
+      "processNames": [
+        "VALORANT-Win64-Shipping",
+        "cs2",
+        "eldenring",
+        "Cyberpunk2077",
+        "Minecraft",
+        "javaw",
+        "RocketLeague",
+        "Overwatch",
+        "Apex",
+        "r5apex",
+        "FortniteClient-Win64-Shipping"
+      ],
+      "titleContains": [],
+      "requireFullscreen": null,
+      "description": "Known PC game executable detected"
+    },
+    {
+      "id": "coding-ides",
+      "priority": 250,
+      "enabled": true,
+      "targetProfile": "coding",
+      "activity": "Coding",
+      "processNames": [
+        "Code",
+        "devenv",
+        "rider64",
+        "pycharm64",
+        "idea64",
+        "webstorm64",
+        "WindowsTerminal",
+        "wt",
+        "Cursor"
+      ],
+      "titleContains": [],
+      "requireFullscreen": null,
+      "description": "IDE or developer terminal focused"
+    },
+    {
+      "id": "music-spotify",
+      "priority": 220,
+      "enabled": true,
+      "targetProfile": "music",
+      "activity": "Music",
+      "processNames": [
+        "Spotify",
+        "Music.UI",
+        "AppleMusic"
+      ],
+      "titleContains": [],
+      "requireFullscreen": null,
+      "description": "Music player focused (Spotify / Apple Music)"
+    },
+    {
+      "id": "movie-media-players",
+      "priority": 210,
+      "enabled": true,
+      "targetProfile": "movie",
+      "activity": "Movie",
+      "processNames": [
+        "vlc",
+        "mpv",
+        "mpc-hc64",
+        "mpc-be64",
+        "PotPlayerMini64",
+        "Video.UI"
+      ],
+      "titleContains": [],
+      "requireFullscreen": null,
+      "description": "Dedicated video / media player active"
+    },
+    {
+      "id": "movie-browser-streaming",
+      "priority": 180,
+      "enabled": true,
+      "targetProfile": "movie",
+      "activity": "Movie",
+      "processNames": [
+        "chrome",
+        "msedge",
+        "firefox",
+        "brave"
+      ],
+      "titleContains": [
+        "Netflix",
+        "Prime Video",
+        "Disney+",
+        "Apple TV",
+        "Plex"
+      ],
+      "requireFullscreen": true,
+      "description": "Fullscreen browser streaming service detected"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "gaming",
+      "displayName": "Gaming",
+      "activity": "Gaming",
+      "accentColor": "#EF4444",
+      "hudDensity": "Rich",
+      "showVolumeControl": true,
+      "showPlaybackControl": true,
+      "showBrightnessControl": false,
+      "description": "Preserves standard WASD movement untouched. Extra modifier combos handle volume and quick gaming utilities.",
+      "keyMappings": [
+        {
+          "trigger": "Ctrl+Alt+Up",
+          "action": "VolumeUp",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Raise volume without leaving game"
+        },
+        {
+          "trigger": "Ctrl+Alt+Down",
+          "action": "VolumeDown",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Lower volume without leaving game"
+        },
+        {
+          "trigger": "Ctrl+Alt+M",
+          "action": "VolumeMute",
+          "suppressOriginal": true,
+          "description": "Quick mute / unmute"
+        },
+        {
+          "trigger": "Ctrl+Alt+P",
+          "action": "MediaPlayPause",
+          "suppressOriginal": true,
+          "description": "Toggle background music playback"
+        },
+        {
+          "trigger": "Ctrl+Alt+G",
+          "action": "SendShortcut",
+          "value": "Win+G",
+          "suppressOriginal": true,
+          "description": "Open Xbox Game Bar overlay"
+        }
+      ],
+      "hudActions": [
+        {
+          "id": "gamebar",
+          "label": "Game Bar",
+          "icon": "🎮",
+          "action": "SendShortcut",
+          "value": "Win+G",
+          "tooltip": "Open Windows Game Bar (Win+G)"
+        },
+        {
+          "id": "clip",
+          "label": "Record",
+          "icon": "⏺",
+          "action": "SendShortcut",
+          "value": "Win+Alt+R",
+          "tooltip": "Toggle Game Bar recording"
+        },
+        {
+          "id": "screenshot",
+          "label": "Capture",
+          "icon": "📸",
+          "action": "SendShortcut",
+          "value": "Win+Shift+S",
+          "tooltip": "Quick screenshot snip"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "displayName": "Music",
+      "activity": "Music",
+      "accentColor": "#2ECC71",
+      "hudDensity": "Compact",
+      "showVolumeControl": true,
+      "showPlaybackControl": true,
+      "showBrightnessControl": false,
+      "description": "When Spotify/Music is focused, W/S adjust volume and A/D switch tracks. Toggle Adaptive OFF or press Ctrl+Alt+Shift+B to type normally in Search.",
+      "keyMappings": [
+        {
+          "trigger": "W",
+          "action": "VolumeUp",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Volume Up"
+        },
+        {
+          "trigger": "S",
+          "action": "VolumeDown",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Volume Down"
+        },
+        {
+          "trigger": "A",
+          "action": "MediaPrevious",
+          "suppressOriginal": true,
+          "description": "Previous Track"
+        },
+        {
+          "trigger": "D",
+          "action": "MediaNext",
+          "suppressOriginal": true,
+          "description": "Next Track"
+        },
+        {
+          "trigger": "Space",
+          "action": "MediaPlayPause",
+          "suppressOriginal": true,
+          "description": "Play / Pause"
+        },
+        {
+          "trigger": "M",
+          "action": "VolumeMute",
+          "suppressOriginal": true,
+          "description": "Mute / Unmute"
+        }
+      ],
+      "hudActions": [
+        {
+          "id": "bypass-hint",
+          "label": "Bypass",
+          "icon": "⏸",
+          "action": "ToggleEmergencyBypass",
+          "tooltip": "Pause key remapping to type in Search"
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "displayName": "Coding",
+      "activity": "Coding",
+      "accentColor": "#4F8CFF",
+      "hudDensity": "Rich",
+      "showVolumeControl": true,
+      "showPlaybackControl": false,
+      "showBrightnessControl": false,
+      "description": "Developer-focused shortcuts and rich taskbar HUD with quick terminal, screenshot, clipboard history, and dashboard utilities.",
+      "keyMappings": [
+        {
+          "trigger": "Ctrl+Alt+T",
+          "action": "LaunchProcess",
+          "value": "wt.exe",
+          "suppressOriginal": true,
+          "description": "Launch Windows Terminal"
+        },
+        {
+          "trigger": "Ctrl+Alt+S",
+          "action": "SendShortcut",
+          "value": "Win+Shift+S",
+          "suppressOriginal": true,
+          "description": "Capture screen snippet"
+        },
+        {
+          "trigger": "Ctrl+Alt+V",
+          "action": "SendShortcut",
+          "value": "Win+V",
+          "suppressOriginal": true,
+          "description": "Open Windows Clipboard History"
+        },
+        {
+          "trigger": "Ctrl+Alt+K",
+          "action": "ShowDashboard",
+          "suppressOriginal": true,
+          "description": "Open Kexi Dashboard"
+        }
+      ],
+      "hudActions": [
+        {
+          "id": "terminal",
+          "label": "Terminal",
+          "icon": "⌨",
+          "action": "LaunchProcess",
+          "value": "wt.exe",
+          "tooltip": "Open Windows Terminal"
+        },
+        {
+          "id": "snip",
+          "label": "Snip",
+          "icon": "✂",
+          "action": "SendShortcut",
+          "value": "Win+Shift+S",
+          "tooltip": "Take screenshot snippet (Win+Shift+S)"
+        },
+        {
+          "id": "clipboard",
+          "label": "Clipboard",
+          "icon": "📋",
+          "action": "SendShortcut",
+          "value": "Win+V",
+          "tooltip": "Open Clipboard History (Win+V)"
+        },
+        {
+          "id": "dashboard",
+          "label": "Dashboard",
+          "icon": "⊞",
+          "action": "ShowDashboard",
+          "tooltip": "Open Kexi Main Dashboard"
+        }
+      ]
+    },
+    {
+      "id": "movie",
+      "displayName": "Movie",
+      "activity": "Movie",
+      "accentColor": "#A855F7",
+      "hudDensity": "Minimal",
+      "showVolumeControl": true,
+      "showPlaybackControl": true,
+      "showBrightnessControl": true,
+      "description": "Clean, low-clutter media experience with quick volume, playback, and screen brightness controls.",
+      "keyMappings": [
+        {
+          "trigger": "Ctrl+Alt+Up",
+          "action": "VolumeUp",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Volume Up"
+        },
+        {
+          "trigger": "Ctrl+Alt+Down",
+          "action": "VolumeDown",
+          "value": "5",
+          "suppressOriginal": true,
+          "description": "Volume Down"
+        },
+        {
+          "trigger": "Ctrl+Alt+Right",
+          "action": "BrightnessUp",
+          "value": "10",
+          "suppressOriginal": true,
+          "description": "Brightness Up"
+        },
+        {
+          "trigger": "Ctrl+Alt+Left",
+          "action": "BrightnessDown",
+          "value": "10",
+          "suppressOriginal": true,
+          "description": "Brightness Down"
+        }
+      ],
+      "hudActions": []
+    },
+    {
+      "id": "default",
+      "displayName": "Default",
+      "activity": "Default",
+      "accentColor": "#64748B",
+      "hudDensity": "Compact",
+      "showVolumeControl": true,
+      "showPlaybackControl": true,
+      "showBrightnessControl": false,
+      "description": "Neutral pass-through mode when no specialized activity rule matches.",
+      "keyMappings": [],
+      "hudActions": [
+        {
+          "id": "dashboard",
+          "label": "Dashboard",
+          "icon": "⊞",
+          "action": "ShowDashboard",
+          "tooltip": "Open Kexi Dashboard"
+        }
+      ]
+    }
+  ]
+}
